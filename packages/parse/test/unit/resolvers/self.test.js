@@ -15,7 +15,7 @@ const yaml = {
   },
 };
 
-describe.only('resolves/self.js', () => {
+describe('resolves/self.js', () => {
   afterEach(sinon.restore);
 
   it('should resolve self:custom', async () => {
