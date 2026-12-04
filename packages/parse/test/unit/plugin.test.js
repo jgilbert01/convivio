@@ -18,27 +18,27 @@ const options = {
   stage: 'dev',
   region: 'us-west-2',
 };
-const config = {
+
+const convivio = {
+  options,
+  hooks: {
+    parse: new AsyncSeriesHook(['convivio']),
+  },
+  yaml: {},
+};
+
+convivio.config = {
   basedir: process.cwd(),
   config: ['./test/unit/fixtures/convivio.yml'],
   resolvers: {
     opt: resolveFromObject(options),
     env: resolveFromObject(process.env),
-    self: resolveFromSelf({ yaml: {} }),
+    self: resolveFromSelf(convivio),
     file: resolveFromFile('./test/unit/fixtures'),
   },
   plugins: [
     new ParsePlugin({}),
   ],
-};
-
-const convivio = {
-  options,
-  config,
-  hooks: {
-    parse: new AsyncSeriesHook(['convivio']),
-  },
-  yaml: {},
 };
 
 convivio.config.plugins.forEach((p) => p.apply(convivio));
@@ -52,10 +52,13 @@ describe('plugin.js', () => {
     // console.log(JSON.stringify(convivio.yaml, null, 2));
 
     expect(convivio.yaml).to.deep.equal({
-      service: 'my-bff-service',
+      service: 'template-bff-service',
       provider: {
         name: 'aws',
         runtime: 'nodejs18.x',
+        environment: {
+          ENTITY_TABLE_NAME: 'template-bff-service-dev-entities',
+        },
       },
       custom: {
         subsys: 'template',
@@ -91,7 +94,7 @@ describe('plugin.js', () => {
             },
           ],
           key: 'rest',
-          name: 'my-bff-service-dev-rest',
+          name: 'template-bff-service-dev-rest',
           handlerEntry: {
             key: 'src/rest/index',
             value: './src/rest/index.js',
@@ -124,7 +127,7 @@ describe('plugin.js', () => {
             },
           ],
           key: 'listener',
-          name: 'my-bff-service-dev-listener',
+          name: 'template-bff-service-dev-listener',
           handlerEntry: {
             key: 'src/listener/index',
             value: './src/listener/index.js',
@@ -141,7 +144,7 @@ describe('plugin.js', () => {
               Type: 'AWS::DynamoDB::GlobalTable',
               Condition: 'IsWest',
               Properties: {
-                TableName: '${self:provider.environment.ENTITY_TABLE_NAME}',
+                TableName: 'template-bff-service-dev-entities',
                 AttributeDefinitions: [
                   {
                     AttributeName: 'pk',

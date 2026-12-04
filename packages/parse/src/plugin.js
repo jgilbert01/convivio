@@ -38,7 +38,7 @@ const filename = (basedir, filenames) => filenames.reduce((a, fn) => {
 }, undefined);
 
 const fattenFunctions = (convivio) => {
-  const env = convivio.yaml.provider.environment || {};
+  const env = convivio.yaml.provider?.environment || {};
   log({ functions: convivio.yaml.functions, env });
   return Object.entries(convivio.yaml.functions || {})
     .map(([key, funct]) => {
