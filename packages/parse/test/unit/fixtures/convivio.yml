@@ -1,4 +1,4 @@
-service: my-bff-service
+service: ${self:custom.subsys}-bff-service
 
 # plugins:
 #   - serverless-webpack
@@ -8,6 +8,7 @@ service: my-bff-service
 provider:
   name: aws
   runtime: nodejs18.x
+  environment: ${file(cvo/config.yml):environment}
 
 custom: ${file(cvo/config.yml):custom}
 # custom:

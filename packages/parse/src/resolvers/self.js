@@ -13,5 +13,12 @@ export const resolveFromSelf = (cvo) =>
       return undefined;
     }
 
-    return _.get(cvo.yaml, address, defaultValue);
+    const result = _.get(cvo.yaml, address, defaultValue);
+
+    if (typeof result === 'string' && result.includes('${')) {
+      log(`${address} is not resolved yet`);
+      return undefined;
+    }
+
+    return result;
   };

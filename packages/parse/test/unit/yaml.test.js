@@ -12,7 +12,7 @@ describe('yaml.js', () => {
     const doc = load(process.cwd(), './test/unit/fixtures/convivio.yml');
     // console.log(JSON.stringify(doc, null, 2));
     expect(doc).to.deep.equal({
-      service: 'my-bff-service',
+      service: '${self:custom.subsys}-bff-service',
       // plugins: [
       //   'serverless-webpack',
       //   'satellite',
@@ -20,6 +20,7 @@ describe('yaml.js', () => {
       provider: {
         name: 'aws',
         runtime: 'nodejs18.x',
+        environment: '${file(cvo/config.yml):environment}',
       },
       custom: '${file(cvo/config.yml):custom}',
       // package: {
