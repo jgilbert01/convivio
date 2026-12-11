@@ -12,3 +12,4 @@ custom:
 
 environment:
   ENTITY_TABLE_NAME: ${self:service}-${opt:stage}-entities
+  MASTER_KEY_ARN: ${env:MASTER_KEY_ARN}

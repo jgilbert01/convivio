@@ -54,7 +54,7 @@ export const parse = async (value, resolvers) => {
           variable.src = variable.src.join('');
           variable.param = variable.param.join('');
           variable.address = variable.address.join('');
-          variable.defaultValue = variable.defaultValue.join('');
+          variable.defaultValue = variable.defaultValue.length ? variable.defaultValue.join('') : undefined;
           log('%j', { variable });
 
           src = resolvers[variable.src];

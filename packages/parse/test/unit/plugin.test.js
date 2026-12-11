@@ -32,7 +32,10 @@ convivio.config = {
   config: ['./test/unit/fixtures/convivio.yml'],
   resolvers: {
     opt: resolveFromObject(options),
-    env: resolveFromObject(process.env),
+    // env: resolveFromObject(process.env),
+    env: resolveFromObject({
+      MASTER_KEY_ARN: 'abc',
+    }),
     self: resolveFromSelf(convivio),
     file: resolveFromFile('./test/unit/fixtures'),
   },
@@ -58,6 +61,7 @@ describe('plugin.js', () => {
         runtime: 'nodejs18.x',
         environment: {
           ENTITY_TABLE_NAME: 'template-bff-service-dev-entities',
+          MASTER_KEY_ARN: 'abc',
         },
       },
       custom: {

@@ -25,6 +25,10 @@ const yaml = {
     name: 'aws',
     runtime: 'nodejs18.x',
     region: '${opt:region}',
+    iam: {
+      // deploymentRole: 'arn:aws:iam::123456789012:role/my-cfnExecRole-stg',
+      role: '${file(cvo/iam.yml):role}',
+    },
     environment: '${file(cvo/config.yml):environment}',
   },
   custom: '${file(cvo/config.yml):custom}',
@@ -78,6 +82,7 @@ describe('resolve.js', () => {
       opt: resolveFromObject(options),
       env: resolveFromObject({
         STREAM_ARN: 'arn:aws:kinesis:region:XXXXXX:stream/foobar',
+        MASTER_KEY_ARN: 'abc',
       }),
       self: resolveFromSelf({ yaml }),
       file: resolveFromFile('./test/unit/fixtures'),
@@ -96,6 +101,22 @@ describe('resolve.js', () => {
         region: 'us-west-2',
         environment: {
           ENTITY_TABLE_NAME: 'template-bff-service-dev-entities',
+          MASTER_KEY_ARN: 'abc',
+        },
+        iam: {
+          role: {
+            statements: [
+              {
+                Action: [
+                  'kms:GenerateDataKey',
+                  'kms:Encrypt',
+                  'kms:Decrypt',
+                ],
+                Effect: 'Allow',
+                Resource: 'abc',
+              },
+            ],
+          },
         },
       },
       // custom: '${file(cvo/config.yml):custom}',
