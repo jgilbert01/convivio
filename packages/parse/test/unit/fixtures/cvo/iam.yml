@@ -1,0 +1,3 @@
+role:
+  statements:
+    - ${file(cvo/kms.yml):iamRoleStatements}

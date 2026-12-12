@@ -8,9 +8,13 @@ import { resolveFromSelf } from '../../../src/resolvers';
 const yaml = {
   yaml: {
     service: '${self:custom.sys}-thing-service',
+    provider: {
+      environment: '${file(cvo/config.yml):environment}',
+    },
     params: '${file(cvo/config.yml):params}',
     custom: {
       sys: 'my',
+      table: '${self:provider.environment.ENTITY_TABLE_NAME}',
     },
   },
 };
@@ -33,6 +37,12 @@ describe('resolves/self.js', () => {
   it('should resolve self:params unresolved', async () => {
     const param = resolveFromSelf(yaml);
     const value = await param({ address: 'params.dev.f1' });
+    expect(value).to.be.undefined;
+  });
+
+  it('should resolve self:environment unresolved', async () => {
+    const param = resolveFromSelf(yaml);
+    const value = await param({ address: 'custom.table' });
     expect(value).to.be.undefined;
   });
 });

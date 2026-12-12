@@ -12,7 +12,7 @@ export const parse = async (value, resolvers) => {
     let c = value[i];
     // console.log('%j', { c, stack });
     switch (c) {
-      case '$':
+      case '$': {
         if (value[i + 1] === '{') {
           stack.push({
             src: [],
@@ -25,28 +25,45 @@ export const parse = async (value, resolvers) => {
           i++; // eslint-disable-line no-plusplus
           break;
         }
-      case '(':
+      }
+      case '(': {
         if (setter[setter.length - 1] === 'src') {
           setter[setter.length - 1] = 'param';
           break;
-        }
-      case ')':
-        if (setter[setter.length - 1] === 'param') {
+        } else if (setter[setter.length - 1] === 'defaultValue') {
+          stack[stack.length - 1][setter[setter.length - 1]].push(c);
           break;
         }
-      case ':':
+      }
+      case ')': {
+        if (setter[setter.length - 1] === 'param') {
+          break;
+        } else if (setter[setter.length - 1] === 'defaultValue') {
+          stack[stack.length - 1][setter[setter.length - 1]].push(c);
+          break;
+        }
+      }
+      case ':': {
         if (setter[setter.length - 1] === 'src'
           || setter[setter.length - 1] === 'param') {
           setter[setter.length - 1] = 'address';
           break;
+        } else if (setter[setter.length - 1] === 'defaultValue') {
+          stack[stack.length - 1][setter[setter.length - 1]].push(c);
+          break;
         }
-      case ',':
+      }
+      case ',': {
         if (setter[setter.length - 1] === 'address') {
           setter[setter.length - 1] = 'defaultValue';
           while (value[i + 1] === ' ') i++; // eslint-disable-line no-plusplus
           break;
+        } else if (setter[setter.length - 1] === 'defaultValue') {
+          stack[stack.length - 1][setter[setter.length - 1]].push(c);
+          break;
         }
-      case '}':
+      }
+      case '}': {
         if (stack.length > 1) {
           setter.pop();
           variable = stack.pop();
@@ -54,7 +71,7 @@ export const parse = async (value, resolvers) => {
           variable.src = variable.src.join('');
           variable.param = variable.param.join('');
           variable.address = variable.address.join('');
-          variable.defaultValue = variable.defaultValue.join('');
+          variable.defaultValue = variable.defaultValue.length ? variable.defaultValue.join('') : undefined;
           log('%j', { variable });
 
           src = resolvers[variable.src];
@@ -83,8 +100,10 @@ export const parse = async (value, resolvers) => {
             // log('%j', { c });
           }
         }
-      default:
+      }
+      default: {
         stack[stack.length - 1][setter[setter.length - 1]].push(c);
+      }
     }
   }
 

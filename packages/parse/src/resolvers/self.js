@@ -7,9 +7,19 @@ export const resolveFromSelf = (cvo) =>
   async ({ address, defaultValue }) => {
     log('%j', { address, defaultValue, yaml: cvo.yaml });
 
-    const section = address.split('.')[0];
-    if (typeof cvo.yaml[section] === 'string' && cvo.yaml[section].includes('${')) {
-      log(`${section} is not resolved yet`);
+    const sections = address.split('.');
+    if (undefined === sections.reduce((yaml, section) => {
+      if (yaml === undefined) return yaml;
+
+      // console.log(`section: ${section}`);
+
+      if (typeof yaml[section] === 'string' && yaml[section].includes('${')) {
+        log(`${section} is not resolved yet`);
+        return undefined;
+      }
+
+      return yaml[section];
+    }, cvo.yaml)) {
       return undefined;
     }
 
@@ -20,5 +30,6 @@ export const resolveFromSelf = (cvo) =>
       return undefined;
     }
 
+    // console.log(`result: ${result}`);
     return result;
   };
