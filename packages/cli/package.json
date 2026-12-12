@@ -1,6 +1,6 @@
 {
   "name": "@convivio/cli",
-  "version": "0.0.29",
+  "version": "0.0.30",
   "description": "Build, Test, and Deploy AWS Lambda-based serverless autonomous services.",
   "keywords": [
     "serverless",
@@ -72,11 +72,11 @@
   },
   "dependencies": {
     "@babel/runtime": "^7.23.0",
-    "@convivio/connectors": "^0.0.29",
-    "@convivio/deploy": "^0.0.29",
-    "@convivio/gen": "^0.0.29",
-    "@convivio/parse": "^0.0.29",
-    "@convivio/webpack": "^0.0.29",
+    "@convivio/connectors": "^0.0.30",
+    "@convivio/deploy": "^0.0.30",
+    "@convivio/gen": "^0.0.30",
+    "@convivio/parse": "^0.0.30",
+    "@convivio/webpack": "^0.0.30",
     "bluebird": "^3.7.1",
     "cli-progress-footer": "^2.3.3",
     "commander": "^12.1.0",
