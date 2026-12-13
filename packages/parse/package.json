@@ -48,7 +48,9 @@
     }
   },
   "devDependencies": {
+    "@aws-sdk/client-dynamodb": "^3.633.0",
     "@aws-sdk/client-sts": "^3.633.0",
+    "@aws-sdk/lib-dynamodb": "^3.633.0",
     "@babel/cli": "^7.23.0",
     "@babel/core": "^7.23.0",
     "@babel/plugin-transform-runtime": "^7.23.0",
@@ -72,7 +74,7 @@
     "tapable": "^2.2.1"
   },
   "dependencies": {
-    "@convivio/connectors": "^0.0.31",
+    "@convivio/connectors": "file:../../node_modules/@convivio/connectors",
     "bluebird": "^3.7.1",
     "debug": "^4.1.1",
     "js-yaml": "^4.1.0",
