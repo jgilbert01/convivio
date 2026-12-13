@@ -74,7 +74,7 @@
     "tapable": "^2.2.1"
   },
   "dependencies": {
-    "@convivio/connectors": "file:../../node_modules/@convivio/connectors",
+    "@convivio/connectors": "^0.0.31",
     "bluebird": "^3.7.1",
     "debug": "^4.1.1",
     "js-yaml": "^4.1.0",
