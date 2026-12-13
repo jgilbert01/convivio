@@ -109,7 +109,7 @@ const streamName = (stream) => { // eslint-disable-line no-shadow
     }
     return name;
   }
-  return (stream.arn.value || stream.arn).split('/')[1];
+  return stream.arn.split('/')[1];
 };
 
 // const resolveLambdaTarget = memoizee((functionName, functionObject) => {

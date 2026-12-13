@@ -40,11 +40,7 @@ export const resolveFromAwsDesc = (cvo) =>
     log('%j', { description });
 
     if (l2) {
-      return {
-        value: description[l1][l2],
-      };
+      return description[l1][l2];
     }
-    return {
-      value: description[l1],
-    };
+    return description[l1];
   };
